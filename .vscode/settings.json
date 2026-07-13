@@ -1,0 +1,8 @@
+{
+    "chat.tools.terminal.autoApprove": {
+        "/^cmd /c \"cd /d C:\\\\Users\\\\Darren\\\\Desktop\\\\Business System Emulator && \"\"\\.\\\\\\.venv\\\\Scripts\\\\python\\.exe\" -c \"from pathlib import Path; b=Path\\('business_ecosystem_simulator/simulation/__init__\\.py'\\)\\.read_bytes\\(\\); print\\(b\\); print\\('---'\\); print\\(b\\.decode\\('utf-8'\\)\\)\"\"\"$/": {
+            "approve": true,
+            "matchCommandLine": true
+        }
+    }
+}

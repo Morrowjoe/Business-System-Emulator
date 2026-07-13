@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2>Companies</h2>
+  <a href="{{ url_for('companies.create_company') }}" class="btn btn-primary">New Company</a>
+</div>
+
+{% if companies %}
+<div class="row row-cols-1 row-cols-md-2 g-4">
+  {% for company in companies %}
+  <div class="col">
+    <div class="card h-100 shadow-sm">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-start">
+          <div>
+            <h5 class="card-title">{{ company.name }}</h5>
+            <p class="text-muted mb-2">{{ company.industry }}</p>
+          </div>
+          <span class="badge bg-success">Reputation {{ company.reputation }}</span>
+        </div>
+        <p class="mb-1"><strong>Cash:</strong> ${{ company.cash }}</p>
+        <p class="mb-1"><strong>Revenue:</strong> ${{ company.revenue }}</p>
+        <p class="mb-1"><strong>Expenses:</strong> ${{ company.expenses }}</p>
+        <p class="mb-1"><strong>Profit:</strong> ${{ company.profit }}</p>
+        <p class="mb-1"><strong>Employees:</strong> {{ company.employees }}</p>
+        <p class="mb-1"><strong>Market Share:</strong> {{ company.market_share }}%</p>
+      </div>
+      <div class="card-footer bg-white border-0 d-flex gap-2">
+        <a href="{{ url_for('companies.edit_company', company_id=company.id) }}" class="btn btn-sm btn-outline-primary">Edit</a>
+        <form method="post" action="{{ url_for('companies.delete_company', company_id=company.id) }}" onsubmit="return confirm('Delete this company?');">
+          <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<div class="alert alert-info">No companies available yet.</div>
+{% endif %}
+{% endblock %}

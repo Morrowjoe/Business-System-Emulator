@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2>Dashboard</h2>
+  <a href="{{ url_for('companies.list_companies') }}" class="btn btn-primary">Manage Companies</a>
+</div>
+
+<div class="row row-cols-1 row-cols-md-2 g-4">
+  {% for company in companies %}
+  <div class="col">
+    <div class="card h-100 shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title">{{ company.name }}</h5>
+        <p class="text-muted">{{ company.industry }}</p>
+        <p class="mb-1"><strong>Cash:</strong> ${{ company.cash }}</p>
+        <p class="mb-1"><strong>Revenue:</strong> ${{ company.revenue }}</p>
+        <p class="mb-1"><strong>Profit:</strong> ${{ company.profit }}</p>
+        <p class="mb-1"><strong>Employees:</strong> {{ company.employees }}</p>
+        <p class="mb-1"><strong>Reputation:</strong> {{ company.reputation }}</p>
+      </div>
+    </div>
+  </div>
+  {% else %}
+  <div class="col-12">
+    <div class="alert alert-info">No companies have been created yet.</div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}
+\n

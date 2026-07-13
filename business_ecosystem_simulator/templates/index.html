@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-4">
+                <h1 class="display-5 fw-bold">Multi-Agent AI Business Ecosystem Simulator</h1>
+                <p class="lead text-muted">A production-quality foundation for autonomous economic decision-making experiments.</p>
+                <p>This iteration provides the application factory, blueprints, configuration, database initialization, navigation, and Bootstrap styling.</p>
+                <div class="d-flex gap-2">
+                    <a class="btn btn-primary" href="{{ url_for('main.dashboard') }}">Open Dashboard</a>
+                    <a class="btn btn-outline-secondary" href="{{ url_for('api.health_check') }}">API Health</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

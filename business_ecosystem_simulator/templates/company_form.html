@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>{% if company %}Edit Company{% else %}New Company{% endif %}</h2>
+<form method="post" class="row g-3">
+  <div class="col-md-6">
+    <label class="form-label">Name</label>
+    <input type="text" class="form-control" name="name" value="{{ company.name if company else '' }}" required>
+  </div>
+  <div class="col-md-6">
+    <label class="form-label">Industry</label>
+    <input type="text" class="form-control" name="industry" value="{{ company.industry if company else 'general' }}">
+  </div>
+  <div class="col-md-4">
+    <label class="form-label">Cash</label>
+    <input type="number" class="form-control" name="cash" value="{{ company.cash if company else 100000 }}">
+  </div>
+  <div class="col-md-4">
+    <label class="form-label">Revenue</label>
+    <input type="number" class="form-control" name="revenue" value="{{ company.revenue if company else 0 }}">
+  </div>
+  <div class="col-md-4">
+    <label class="form-label">Expenses</label>
+    <input type="number" class="form-control" name="expenses" value="{{ company.expenses if company else 0 }}">
+  </div>
+  <div class="col-md-4">
+    <label class="form-label">Profit</label>
+    <input type="number" class="form-control" name="profit" value="{{ company.profit if company else 0 }}">
+  </div>
+  <div class="col-md-4">
+    <label class="form-label">Inventory</label>
+    <input type="number" class="form-control" name="inventory" value="{{ company.inventory if company else 0 }}">
+  </div>
+  <div class="col-md-4">
+    <label class="form-label">Product Price</label>
+    <input type="number" class="form-control" name="product_price" value="{{ company.product_price if company else 100 }}">
+  </div>
+  <div class="col-md-4">
+    <label class="form-label">Employees</label>
+    <input type="number" class="form-control" name="employees" value="{{ company.employees if company else 50 }}">
+  </div>
+  <div class="col-md-4">
+    <label class="form-label">Reputation</label>
+    <input type="number" class="form-control" name="reputation" value="{{ company.reputation if company else 50 }}">
+  </div>
+  <div class="col-md-4">
+    <label class="form-label">Market Share</label>
+    <input type="number" class="form-control" name="market_share" value="{{ company.market_share if company else 0 }}">
+  </div>
+  <div class="col-md-4">
+    <label class="form-label">Marketing Budget</label>
+    <input type="number" class="form-control" name="marketing_budget" value="{{ company.marketing_budget if company else 5000 }}">
+  </div>
+  <div class="col-md-4">
+    <label class="form-label">Research Budget</label>
+    <input type="number" class="form-control" name="research_budget" value="{{ company.research_budget if company else 5000 }}">
+  </div>
+  <div class="col-md-4">
+    <label class="form-label">Risk Level</label>
+    <input type="number" class="form-control" name="risk_level" value="{{ company.risk_level if company else 3 }}">
+  </div>
+  <div class="col-md-4">
+    <label class="form-label">Loan Balance</label>
+    <input type="number" class="form-control" name="loan_balance" value="{{ company.loan_balance if company else 0 }}">
+  </div>
+  <div class="col-12">
+    <button type="submit" class="btn btn-primary">Save</button>
+    <a href="{{ url_for('companies.list_companies') }}" class="btn btn-secondary">Cancel</a>
+  </div>
+</form>
+{% endblock %}

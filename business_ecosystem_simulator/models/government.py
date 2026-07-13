@@ -1,0 +1,1 @@
+"""Government model placeholder."""

@@ -1,0 +1,1 @@
+# Database Schema\n\nSchema documentation placeholder.\n

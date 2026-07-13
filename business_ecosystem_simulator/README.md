@@ -1,0 +1,1 @@
+# Business Ecosystem Simulator\n\nStarter project scaffold.\n
